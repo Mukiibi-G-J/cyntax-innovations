@@ -1,7 +1,6 @@
 'use client';
 
-import Image from 'next/image';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { photos } from '@/lib/photos';
 import Button from './ui/Button';
 import Icon from './ui/Icon';
@@ -125,7 +124,6 @@ const slides = [
     primary: { label: 'Start a project', href: '/contact' },
     secondary: { label: 'What we do', href: '/services' },
     visual: <DeployVisual />,
-    photo: photos.devTeam,
   },
   {
     key: 'security',
@@ -135,7 +133,6 @@ const slides = [
     primary: { label: 'Request a security review', href: '/contact?topic=cybersecurity' },
     secondary: { label: 'Cybersecurity services', href: '/cybersecurity' },
     visual: <SecurityVisual />,
-    photo: photos.padlock,
   },
   {
     key: 'products',
@@ -145,7 +142,6 @@ const slides = [
     primary: { label: 'Explore our products', href: '/products' },
     secondary: { label: 'Book a ZentroApp demo', href: '/contact?topic=zentroapp' },
     visual: <ProductVisual />,
-    photo: photos.shopCounter,
   },
 ];
 
@@ -164,6 +160,21 @@ export default function HeroSlider() {
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
   }, []);
+
+  // Background video: plays muted and looped; paused for reduced motion, data saver or the pause button.
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const saveData = useSyncExternalStore(
+    () => () => {},
+    () => Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData),
+    () => false,
+  );
+  const showVideo = !reduced && !saveData;
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (showVideo && !userPaused) v.play().catch(() => {});
+    else v.pause();
+  }, [showVideo, userPaused]);
 
   const go = useCallback((i: number) => setIndex((i + slides.length) % slides.length), []);
   const running = !paused && !userPaused && !reduced;
@@ -184,25 +195,25 @@ export default function HeroSlider() {
       onBlurCapture={() => setPaused(false)}
       className="relative overflow-hidden rounded-br-[3rem] bg-navy text-white sm:rounded-br-[6rem]"
     >
-      {/* Photo backgrounds crossfade with the slides */}
-      {slides.map((s, i) => (
-        <div
-          key={s.key}
-          aria-hidden="true"
-          className={`absolute inset-0 transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'opacity-0'}`}
-        >
-          <Image
-            src={s.photo.src}
-            alt=""
-            fill
-            priority={i === 0}
-            sizes="100vw"
-            className={`object-cover transition-transform duration-[8000ms] ease-out ${i === index ? 'scale-105' : 'scale-100'}`}
-          />
-        </div>
-      ))}
+      {/* Background video (Pexels License). Poster shows instantly and is the fallback. */}
+      <video
+        ref={videoRef}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0 size-full object-cover"
+        poster={photos.devTeam.src}
+        autoPlay={showVideo}
+        muted
+        loop
+        playsInline
+        preload={showVideo ? 'auto' : 'none'}
+      >
+        {showVideo && <source src="/video/hero-team.mp4" type="video/mp4" />}
+      </video>
+      {/* Blue tint, like a brand colour wash over the footage */}
+      <div aria-hidden="true" className="absolute inset-0 bg-navy/35 mix-blend-multiply" />
       {/* Navy overlay keeps text contrast high (white on ≥88% navy on the text side) */}
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/80 lg:from-navy/95 lg:via-navy/75 lg:to-navy/25" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/85 to-navy/75 lg:from-navy/90 lg:via-navy/65 lg:to-navy/20" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent" />
 
       {/* Living background */}
@@ -295,7 +306,7 @@ export default function HeroSlider() {
             onClick={() => setUserPaused((v) => !v)}
             className="inline-flex size-11 items-center justify-center rounded-full text-white ring-1 ring-white/25 hover:bg-white/10"
           >
-            <span className="sr-only">{userPaused ? 'Play slideshow' : 'Pause slideshow'}</span>
+            <span className="sr-only">{userPaused ? 'Play slideshow and video' : 'Pause slideshow and video'}</span>
             {userPaused ? (
               <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
