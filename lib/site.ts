@@ -6,7 +6,8 @@ export const site = {
   // TODO: add official profile URLs as they exist (LinkedIn company page, X, Facebook,
   // Instagram, YouTube, Google Business Profile). These are the strongest signal of which
   // "Cyntax" is you.
-  sameAs: [] as string[],
+  sameAs: ['https://www.linkedin.com/company/cyntaxinnovations'] as string[],
+  linkedin: 'https://www.linkedin.com/company/cyntaxinnovations',
   url: 'https://cyntaxinnovations.com',
   email: 'hello@cyntaxinnovations.com',
   location: 'Kampala, Uganda',
