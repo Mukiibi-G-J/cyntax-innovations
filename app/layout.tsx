@@ -15,7 +15,7 @@ const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains',
   display: 'swap',
-  weight: ['400', '500'],
+  // Variable font: no explicit weights. A multi-weight list breaks Vercel's Turbopack font loader.
 });
 
 export const metadata: Metadata = {
