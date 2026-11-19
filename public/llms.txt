@@ -1,6 +1,6 @@
 # Cyntax Innovations
 
-> Uganda-registered technology company in Kampala. We design, build and secure custom software, provide cybersecurity services, implement Microsoft Dynamics 365 Business Central ERP, and build integrations (URA EFRIS, NSSF, mobile money) and automation for businesses in Uganda and across Africa.
+> Technology company based in Kampala, Uganda. We design, build and secure custom software, provide cybersecurity services, implement Microsoft Dynamics 365 Business Central ERP, and build integrations (URA EFRIS, NSSF, mobile money) and automation for businesses in Uganda and across Africa.
 
 ## Company
 - [About us](https://cyntaxinnovations.com/about): mission, story, values, industries

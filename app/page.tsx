@@ -82,7 +82,7 @@ export default function Home() {
               A Ugandan technology company built on engineering and security
             </h2>
             <p className="mt-4 text-[1.0625rem] leading-7 text-steel">
-              Cyntax Innovations is a Kampala-based, Uganda-registered technology company. We exist to help businesses
+              Cyntax Innovations is a technology company based in Kampala, Uganda. We exist to help businesses
               across Africa run better on technology that is secure, reliable and built for how they actually work.
             </p>
             <p className="mt-4 text-[1.0625rem] leading-7 text-steel">

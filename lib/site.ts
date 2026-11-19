@@ -11,7 +11,6 @@ export const site = {
   url: 'https://cyntaxinnovations.com',
   email: 'hello@cyntaxinnovations.com',
   location: 'Kampala, Uganda',
-  founded: '2025',
   // WhatsApp / phone in international format, digits only, e.g. '2567XXXXXXXX'.
   // Leave empty to hide the WhatsApp button and phone number across the site.
   whatsapp: '' as string,

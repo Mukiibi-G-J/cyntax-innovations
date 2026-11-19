@@ -9,13 +9,12 @@ import { Eyebrow, PageHero, Section, SectionHeader } from '@/components/ui/Secti
 import { products } from '@/lib/products';
 import { industries, serviceHref, services } from '@/lib/services';
 import { photos } from '@/lib/photos';
-import { site } from '@/lib/site';
 import { team } from '@/lib/team';
 
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Cyntax Innovations is a Uganda-registered technology company in Kampala building secure software, ERP and digital infrastructure for African businesses. Learn about our mission, values and team.',
+    'Cyntax Innovations is a technology company in Kampala, Uganda, building secure software, ERP and digital infrastructure for African businesses. Learn about our mission, values and team.',
   alternates: { canonical: '/about' },
   openGraph: { url: '/about' },
 };
@@ -28,7 +27,7 @@ const values: { icon: IconName; title: string; text: string }[] = [
 ];
 
 const facts = [
-  { label: 'Founded', value: site.founded },
+  { label: 'Industries', value: String(industries.length) },
   { label: 'Headquarters', value: 'Kampala' },
   { label: 'Products', value: String(products.length) },
   { label: 'Services', value: String(services.length) },
@@ -42,7 +41,7 @@ export default function AboutPage() {
         photo={photos.kampalaSkyline}
         eyebrow="About us"
         title="Building the secure digital infrastructure African businesses run on"
-        intro="Cyntax Innovations is a Uganda-registered technology company. We combine strong engineering and cybersecurity skills with a real understanding of how business works here, to deliver software that works reliably, at scale and in the real world."
+        intro="Cyntax Innovations is a technology company based in Kampala, Uganda. We combine strong engineering and cybersecurity skills with a real understanding of how business works here, to deliver software that works reliably, at scale and in the real world."
       >
         <Button href="/team" variant="onDarkSecondary">
           Meet the team
@@ -81,7 +80,7 @@ export default function AboutPage() {
                 ignore local tax rules, break when the internet drops, or cost more to maintain than they save.
               </p>
               <p>
-                We started Cyntax Innovations (Cyntax, spelled with a C) in {site.founded} to change that. We build and support software, ERP and
+                We started Cyntax Innovations (Cyntax, spelled with a C) to change that. We build and support software, ERP and
                 integrations that fit how East African businesses really operate, from URA EFRIS compliance to mobile
                 money, and we stay with our clients long after launch.
               </p>

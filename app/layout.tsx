@@ -74,7 +74,6 @@ const organizationLd = {
       logo: { '@type': 'ImageObject', url: `${site.url}/brand/icon-512.png`, width: 512, height: 512 },
       image: `${site.url}/brand/cyntax-social-avatar-800.png`,
       description: site.description,
-      foundingDate: site.founded,
       founder: { '@type': 'Person', name: 'Joseph Mukiibi', jobTitle: 'Co-Founder & CTO', url: `${site.url}/team#joseph-mukiibi` },
       slogan: 'Secure software that runs your business. Built in Uganda.',
       brand: products.map((p) => ({ '@type': 'Brand', name: p.name, url: p.website ?? `${site.url}/products/${p.slug}` })),

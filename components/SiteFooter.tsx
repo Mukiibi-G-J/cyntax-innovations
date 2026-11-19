@@ -96,7 +96,7 @@ export default function SiteFooter() {
             © {year} {site.legalName}. All rights reserved.
           </p>
           <p>
-            Registered in Uganda · Photography:{' '}
+            Kampala, Uganda · Photography:{' '}
             <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">
               Unsplash
             </a>
