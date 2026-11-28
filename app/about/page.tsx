@@ -56,13 +56,13 @@ export default function AboutPage() {
         <div className="grid gap-5 md:grid-cols-2">
           <div className="rounded-3xl bg-navy p-8 text-white sm:p-10">
             <Eyebrow dark>Our mission</Eyebrow>
-            <p className="font-display text-[1.5rem] font-bold leading-snug">
+            <p className="font-serif text-[1.625rem] font-bold leading-snug">
               To help businesses across Africa run better on technology that is secure, reliable and built for how they actually work.
             </p>
           </div>
           <div className="rounded-3xl bg-mist p-8 sm:p-10">
             <Eyebrow>Our vision</Eyebrow>
-            <p className="font-display text-[1.5rem] font-bold leading-snug text-navy">
+            <p className="font-serif text-[1.625rem] font-bold leading-snug text-navy">
               A continent where every growing business has access to world-class software and the security to trust it.
             </p>
           </div>

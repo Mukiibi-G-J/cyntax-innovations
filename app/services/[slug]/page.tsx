@@ -4,6 +4,7 @@ import { ServiceCard } from '@/components/Cards';
 import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
 import ProcessSteps from '@/components/ProcessSteps';
+import SectionNav from '@/components/SectionNav';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { Eyebrow, PageHero, Section, SectionHeader } from '@/components/ui/Section';
@@ -71,10 +72,19 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         </Button>
       </PageHero>
 
-      <Section labelledBy="overview-title">
+      <SectionNav
+        items={[
+          { id: 'overview', label: 'Overview' },
+          { id: 'included', label: 'What is included' },
+          { id: 'process', label: 'How we deliver' },
+          { id: 'faqs', label: 'FAQs' },
+        ]}
+      />
+
+      <Section id="overview" className="scroll-mt-36" labelledBy="overview-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Eyebrow>Overview</Eyebrow>
+            <Eyebrow number="01">Overview</Eyebrow>
             <h2 id="overview-title" className="text-h2 font-extrabold tracking-tight">
               Why it matters
             </h2>
@@ -100,10 +110,10 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         </div>
       </Section>
 
-      <Section tone="mist" labelledBy="deliverables-title">
+      <Section id="included" className="scroll-mt-36" tone="mist" labelledBy="deliverables-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeader id="deliverables-title" eyebrow="What you get" title="What is included" />
+            <SectionHeader id="deliverables-title" eyebrow="What you get" number="02" title="What is included" />
             <ul className="-mt-4 grid gap-3 sm:grid-cols-2">
               {s.deliverables.map((d) => (
                 <li key={d} className="flex items-start gap-3 rounded-xl bg-white p-4 text-ink shadow-sm">
@@ -126,15 +136,15 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         </div>
       </Section>
 
-      <Section labelledBy="process-title">
-        <SectionHeader id="process-title" eyebrow="How we work" title="How we deliver" />
+      <Section id="process" className="scroll-mt-36" labelledBy="process-title">
+        <SectionHeader id="process-title" eyebrow="How we work" number="03" title="How we deliver" />
         <ProcessSteps />
       </Section>
 
-      <Section tone="mist" labelledBy="faq-title">
+      <Section id="faqs" className="scroll-mt-36" tone="mist" labelledBy="faq-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader id="faq-title" eyebrow="FAQs" title="Common questions" />
+            <SectionHeader id="faq-title" eyebrow="FAQs" number="04" title="Common questions" />
           </div>
           <div className="divide-y divide-line rounded-[var(--radius-card)] bg-white px-6 shadow-card lg:col-span-8">
             {s.faqs.map((f) => (

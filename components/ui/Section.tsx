@@ -36,14 +36,21 @@ export function Section({
 }
 
 /** Small label above a heading. The Signal Blue bar echoes the "I" in the logo. */
-export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+export function Eyebrow({ children, dark = false, number }: { children: React.ReactNode; dark?: boolean; number?: string }) {
   return (
     <p
-      className={`mb-4 inline-flex items-center gap-2.5 font-mono text-[0.8125rem] font-medium uppercase tracking-[0.14em] ${
+      className={`mb-4 inline-flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] ${
         dark ? 'text-steel-200' : 'text-steel'
       }`}
     >
-      <span aria-hidden="true" className="h-4 w-1 rounded-full bg-signal" />
+      {number ? (
+        <span aria-hidden="true" className="inline-flex items-center gap-2.5 font-mono text-signal">
+          <span className="h-0.5 w-7 rounded-full bg-signal" />
+          {number}
+        </span>
+      ) : (
+        <span aria-hidden="true" className="h-4 w-1 rounded-full bg-signal" />
+      )}
       {children}
     </p>
   );
@@ -51,6 +58,7 @@ export function Eyebrow({ children, dark = false }: { children: React.ReactNode;
 
 export function SectionHeader({
   eyebrow,
+  number,
   title,
   intro,
   id,
@@ -58,6 +66,7 @@ export function SectionHeader({
   align = 'left',
 }: {
   eyebrow?: string;
+  number?: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   id?: string;
@@ -66,7 +75,11 @@ export function SectionHeader({
 }) {
   return (
     <div data-reveal="" className={`mb-10 max-w-2xl sm:mb-14 ${align === 'center' ? 'mx-auto text-center' : ''}`}>
-      {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
+      {eyebrow && (
+        <Eyebrow dark={dark} number={number}>
+          {eyebrow}
+        </Eyebrow>
+      )}
       <h2
         id={id}
         className={`text-h2 font-extrabold tracking-tight sm:text-[2.25rem] sm:leading-[2.75rem] ${dark ? 'text-white' : ''}`}

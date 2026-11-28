@@ -5,6 +5,7 @@ import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
+import SectionNav from '@/components/SectionNav';
 import { Eyebrow, PageHero, Section, SectionHeader } from '@/components/ui/Section';
 import { getProduct, products } from '@/lib/products';
 import { photos, productPhoto } from '@/lib/photos';
@@ -68,10 +69,18 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
         )}
       </PageHero>
 
-      <Section labelledBy="about-product">
+      <SectionNav
+        items={[
+          { id: 'overview', label: 'Overview' },
+          { id: 'features', label: 'Features' },
+          { id: 'more', label: 'Other products' },
+        ]}
+      />
+
+      <Section id="overview" className="scroll-mt-36" labelledBy="about-product">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Eyebrow>Overview</Eyebrow>
+            <Eyebrow number="01">Overview</Eyebrow>
             <h2 id="about-product" className="text-h2 font-extrabold tracking-tight">
               About {p.name}
             </h2>
@@ -95,8 +104,8 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
         </div>
       </Section>
 
-      <Section tone="mist" labelledBy="features-title">
-        <SectionHeader id="features-title" eyebrow="Features" title={`What ${p.name} does`} />
+      <Section id="features" className="scroll-mt-36" tone="mist" labelledBy="features-title">
+        <SectionHeader id="features-title" eyebrow="Features" number="02" title={`What ${p.name} does`} />
         <ul data-stagger="" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {p.features.map((f) => (
             <li key={f.title} className="rounded-[var(--radius-card)] bg-white p-6 shadow-card">
@@ -110,8 +119,8 @@ export default async function ProductPage({ params }: PageProps<'/products/[slug
         </ul>
       </Section>
 
-      <Section labelledBy="others-title">
-        <SectionHeader id="others-title" eyebrow="More from Cyntax" title="Our other products" />
+      <Section id="more" className="scroll-mt-36" labelledBy="others-title">
+        <SectionHeader id="others-title" eyebrow="More from Cyntax" number="03" title="Our other products" />
         <ul data-stagger="" className="grid gap-5 md:grid-cols-2">
           {others.map((o) => (
             <li key={o.slug}>

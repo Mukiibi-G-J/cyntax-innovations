@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
+import { DM_Sans, Instrument_Sans, JetBrains_Mono, Playfair_Display } from 'next/font/google';
 import SiteHeader from '@/components/SiteHeader';
+import UtilityBar from '@/components/UtilityBar';
+import BackToTop from '@/components/BackToTop';
 import SiteFooter from '@/components/SiteFooter';
 import JsonLd from '@/components/JsonLd';
 import WhatsAppButton from '@/components/WhatsAppButton';
@@ -9,8 +11,10 @@ import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 import './globals.css';
 
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+// Variable fonts: no explicit weights (a multi-weight list breaks Vercel's Turbopack font loader).
+const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument', display: 'swap' });
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' });
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains',
@@ -118,7 +122,7 @@ const organizationLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${instrument.variable} ${dmSans.variable} ${playfair.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         {/* Mark JS as available before first paint so scroll-reveal never flashes content. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -130,12 +134,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <UtilityBar />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />
         <WhatsAppButton />
+        <BackToTop />
         <ScrollEffects />
         <JsonLd data={organizationLd} />
       </body>

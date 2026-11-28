@@ -56,12 +56,12 @@ export default function TeamPage() {
               <div className="lg:col-span-4">
                 <span
                   aria-hidden="true"
-                  className="flex aspect-square w-full max-w-60 items-center justify-center rounded-3xl bg-navy font-display text-6xl font-extrabold text-white"
+                  className="flex aspect-[7/8] w-full max-w-72 items-center justify-center rounded-xl bg-navy font-serif text-7xl font-bold text-white"
                 >
                   {m.initials}
                 </span>
-                <h3 className="mt-6 text-h2 font-extrabold">{m.name}</h3>
-                <p className="mt-1 font-medium text-steel">{m.role}</p>
+                <h3 className="mt-6 font-serif text-[1.875rem] leading-9 font-bold">{m.name}</h3>
+                <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-steel">{m.role}</p>
                 {m.linkedin && (
                   <a
                     href={m.linkedin}
