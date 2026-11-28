@@ -1,3 +1,4 @@
+import Avatar from '@/components/ui/Avatar';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -109,9 +110,7 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-small text-steel">
                 {author && (
                   <span className="flex items-center gap-3">
-                    <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-xl bg-navy font-display font-extrabold text-white">
-                      {author.initials}
-                    </span>
+                    <Avatar member={author} className="size-10 rounded-xl" sizes="40px" />
                     <span>
                       <span className="block font-semibold text-ink">{author.name}</span>
                       {author.role}
@@ -147,9 +146,7 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
 
           {author && (
             <div className="mx-auto mt-16 flex max-w-3xl gap-5 rounded-3xl border border-line p-6 sm:p-8">
-              <span aria-hidden="true" className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-navy font-display text-lg font-extrabold text-white">
-                {author.initials}
-              </span>
+              <Avatar member={author} className="size-14 rounded-2xl" initialsClassName="font-display text-lg font-extrabold" sizes="56px" />
               <div>
                 <p className="text-small text-steel">Written by</p>
                 <p className="font-display text-h3 font-bold text-navy">{author.name}</p>

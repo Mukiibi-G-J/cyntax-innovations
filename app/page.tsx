@@ -1,3 +1,4 @@
+import Avatar from '@/components/ui/Avatar';
 import { PostCard, ProductCard, ServiceCard } from '@/components/Cards';
 import CtaBand from '@/components/CtaBand';
 import Image from 'next/image';
@@ -253,12 +254,7 @@ export default function Home() {
         <Section labelledBy="team-title">
           <div data-reveal="" className="bg-dots-navy grid items-center gap-10 rounded-3xl bg-mist p-6 sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <span
-                aria-hidden="true"
-                className="flex aspect-square w-full max-w-56 items-center justify-center rounded-3xl bg-navy font-display text-6xl font-extrabold text-white"
-              >
-                {cto.initials}
-              </span>
+              <Avatar member={cto} className="flex aspect-square w-full max-w-56 rounded-3xl" initialsClassName="font-display text-6xl font-extrabold" sizes="224px" />
             </div>
             <div className="lg:col-span-8">
               <Eyebrow>Our team</Eyebrow>

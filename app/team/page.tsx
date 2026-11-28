@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
+import Avatar from '@/components/ui/Avatar';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import { PageHero, Section, SectionHeader } from '@/components/ui/Section';
 import { photos } from '@/lib/photos';
@@ -31,6 +32,7 @@ export default function TeamPage() {
       jobTitle: m.role,
       worksFor: { '@id': `${site.url}/#organization` },
       knowsAbout: m.focus,
+      ...(m.photo ? { image: `${site.url}${m.photo}` } : {}),
       ...(m.linkedin ? { sameAs: [m.linkedin] } : {}),
     })),
   };
@@ -54,12 +56,12 @@ export default function TeamPage() {
           {team.map((m) => (
             <li key={m.slug} id={m.slug} className="grid gap-8 rounded-3xl border border-line p-6 sm:p-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <span
-                  aria-hidden="true"
-                  className="flex aspect-[7/8] w-full max-w-72 items-center justify-center rounded-xl bg-navy font-serif text-7xl font-bold text-white"
-                >
-                  {m.initials}
-                </span>
+                <Avatar
+                  member={m}
+                  className="flex aspect-[7/8] w-full max-w-72 rounded-xl"
+                  initialsClassName="font-serif text-7xl font-bold"
+                  sizes="288px"
+                />
                 <h3 className="mt-6 font-serif text-[1.875rem] leading-9 font-bold">{m.name}</h3>
                 <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-steel">{m.role}</p>
                 {m.linkedin && (

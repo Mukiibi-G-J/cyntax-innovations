@@ -1,3 +1,4 @@
+import Avatar from '@/components/ui/Avatar';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -196,9 +197,7 @@ export default function AboutPage() {
         <ul data-stagger="" className="grid gap-6 lg:grid-cols-2">
           {team.map((m) => (
             <li key={m.slug} className="flex gap-5 rounded-[var(--radius-card)] border border-line p-6">
-              <span aria-hidden="true" className="inline-flex size-16 shrink-0 items-center justify-center rounded-2xl bg-navy font-display text-xl font-extrabold text-white">
-                {m.initials}
-              </span>
+              <Avatar member={m} className="size-16 rounded-2xl" initialsClassName="font-display text-xl font-extrabold" sizes="64px" />
               <div>
                 <h3 className="text-h3 font-bold">{m.name}</h3>
                 <p className="text-small font-medium text-steel">{m.role}</p>
