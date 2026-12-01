@@ -1,8 +1,7 @@
 import Icon from './ui/Icon';
+import SocialLinks from './SocialLinks';
 import { WhatsAppGlyph } from './WhatsAppButton';
 import { site, whatsappLink } from '@/lib/site';
-
-const linkedin = site.sameAs.find((u) => u.includes('linkedin.com'));
 
 /** Thin contact strip above the main header (desktop and tablet only). */
 export default function UtilityBar() {
@@ -23,28 +22,18 @@ export default function UtilityBar() {
             </li>
           )}
           <li className="hidden items-center gap-2 md:inline-flex">
-            <Icon name="pin" className="size-4" /> Kampala, Uganda
+            <Icon name="pin" className="size-4" /> {site.location}
           </li>
         </ul>
-        <ul className="flex items-center gap-4">
+        <div className="flex items-center gap-4">
           {site.whatsapp && (
-            <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
-                <WhatsAppGlyph className="size-4" />
-                <span className="sr-only">WhatsApp (opens in a new tab)</span>
-              </a>
-            </li>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+              <WhatsAppGlyph className="size-4" />
+              <span className="sr-only">WhatsApp (opens in a new tab)</span>
+            </a>
           )}
-          {linkedin && (
-            <li>
-              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
-                <Icon name="linkedin" className="size-4" />
-                <span>LinkedIn</span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
-          )}
-        </ul>
+          <SocialLinks className="gap-4" linkClassName="block transition-colors hover:text-white" iconClassName="size-4" />
+        </div>
       </div>
     </div>
   );

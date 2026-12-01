@@ -3,11 +3,6 @@ export const site = {
   legalName: 'Cyntax Innovations',
   // Spellings people search for. Helps Google connect "Cyntax" queries to us (not "Syntax").
   alternateNames: ['Cyntax', 'CYNTAX INNOVATIONS', 'Cyntax Innovations Uganda'],
-  // TODO: add official profile URLs as they exist (LinkedIn company page, X, Facebook,
-  // Instagram, YouTube, Google Business Profile). These are the strongest signal of which
-  // "Cyntax" is you.
-  sameAs: ['https://www.linkedin.com/company/cyntaxinnovations'] as string[],
-  linkedin: 'https://www.linkedin.com/company/cyntaxinnovations',
   url: 'https://cyntaxinnovations.com',
   email: 'hello@cyntaxinnovations.com',
   location: 'Kampala, Uganda',
@@ -18,6 +13,21 @@ export const site = {
   description:
     'Cyntax Innovations designs, builds and secures custom software, cybersecurity services, Microsoft Dynamics 365 Business Central ERP, integrations and automation for businesses in Uganda and across Africa. Makers of ZentroApp, the EFRIS-compliant POS.',
 } as const;
+
+export type SocialNetwork = 'linkedin' | 'facebook' | 'x' | 'instagram';
+
+/**
+ * Official Cyntax profiles. Shown in the footer and contact strip, and listed as `sameAs`
+ * in the Organization structured data (the strongest signal of which "Cyntax" is us).
+ * TODO: add Instagram (https://www.instagram.com/cyntaxinnovations/) once the account clears verification.
+ */
+export const socialProfiles: { network: SocialNetwork; label: string; url: string }[] = [
+  { network: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/company/105796415/' },
+  { network: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597074871560' },
+  { network: 'x', label: 'X', url: 'https://x.com/cyntaxinnovate' },
+];
+
+export const sameAs = socialProfiles.map((p) => p.url);
 
 /** "256712345678" -> "+256 712 345 678" */
 export const formatPhone = (digits: string) =>

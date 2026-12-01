@@ -8,7 +8,7 @@ import JsonLd from '@/components/JsonLd';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import ScrollEffects from '@/components/motion/ScrollEffects';
 import { products } from '@/lib/products';
-import { site } from '@/lib/site';
+import { sameAs, site } from '@/lib/site';
 import './globals.css';
 
 // Variable fonts: no explicit weights (a multi-weight list breaks Vercel's Turbopack font loader).
@@ -49,6 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@cyntaxinnovate',
     title: 'Cyntax Innovations',
     description: site.tagline,
   },
@@ -81,7 +82,7 @@ const organizationLd = {
       founder: { '@type': 'Person', name: 'Joseph Mukiibi', jobTitle: 'Co-Founder & CTO', url: `${site.url}/team#joseph-mukiibi` },
       slogan: 'Secure software that runs your business. Built in Uganda.',
       brand: products.map((p) => ({ '@type': 'Brand', name: p.name, url: p.website ?? `${site.url}/products/${p.slug}` })),
-      ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
       knowsAbout: [
         'Software development',
         'Cybersecurity',
